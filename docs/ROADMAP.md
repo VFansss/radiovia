@@ -11,15 +11,15 @@ Priority rule: **never break zero-friction local usage.** Every phase builds on 
 ## Phase 0 — Foundation & Monorepo Setup
 Lay down a clean, testable architecture before building UI features.
 
-- [ ] Initialize Bun workspaces monorepo (`packages/core`, `apps/web`, `docs/`).
-- [ ] Configure strict TypeScript, linting, formatting, and `bun test packages apps`.
-- [ ] Define core domain models (`Station`, `Band`, `Favorite`, `PlaybackState`) in `@radiovia/core`.
-- [ ] Define platform port interfaces (`StorageAdapter`, `AudioPlayer`, `HapticsAdapter`, `RadioProvider`).
-- [ ] Implement initial Radio Browser provider in `@radiovia/core` with deduplication, stream validation helpers, and `bun:test` TDD coverage.
-- [ ] Configure Svelte 5 + SvelteKit as a 100% static SPA (`adapter-static`, no SSR, dynamic base path support).
-- [ ] Set up CI/CD pipelines for `master` and `dev` deployments (GitHub Pages / Cloudflare Pages) with isolated storage/SW safety
+- [x] Initialize Bun workspaces monorepo (`packages/core`, `apps/web`, `docs/`).
+- [x] Configure strict TypeScript, linting, formatting, and `bun test packages apps`.
+- [x] Define core domain models (`Station`, `Band`, `Favorite`, `PlaybackState`) in `@radiovia/core`.
+- [x] Define platform port interfaces (`StorageAdapter`, `AudioPlayer`, `HapticsAdapter`, `RadioProvider`).
+- [x] Implement initial Radio Browser provider in `@radiovia/core` with deduplication, stream validation helpers, and `bun:test` TDD coverage.
+- [x] Configure Svelte 5 + SvelteKit as a 100% static SPA (`adapter-static`, no SSR, dynamic base path support).
+- [x] Set up CI/CD pipelines for `master` and `dev` deployments (GitHub Pages / Cloudflare Pages) with isolated storage/SW safety
 	- Take inspiration from .references/
-- [ ] Document setup and build commands in `docs/BUILDING.md`.
+- [x] Document setup and build commands in `docs/BUILDING.md`.
 
 ---
 

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Lint and formatting
+        run: bun run lint
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Build static SPA
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: bun run build
+
+      - name: Verify static SPA artifacts
+        run: |
+          test -f apps/web/build/index.html
+          test -f apps/web/build/404.html
+          test -f apps/web/build/manifest.webmanifest
+          test -f apps/web/build/service-worker.js
+
+      - name: Upload static site artifact
+        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-site
+          path: apps/web/build
+          retention-days: 7
+          if-no-files-found: error
