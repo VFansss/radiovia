@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { consumeDialDelta } from '@radiovia/core';
+	import { onDestroy } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import { MESSAGES } from '../i18n/en';
 	import Icon from './Icon.svelte';
@@ -8,13 +9,20 @@
 		count: number;
 		currentIndex: number;
 		stationName?: string;
+		activeGroupLabel: string;
 		onStep: (deltaSteps: number) => void;
 		onTogglePlay: () => void;
+		onPress: () => void;
 	}
 
-	let { count, currentIndex, stationName, onStep, onTogglePlay }: Props = $props();
+	let { count, currentIndex, stationName, activeGroupLabel, onStep, onTogglePlay, onPress }: Props =
+		$props();
 
 	const DEGREES_PER_DETENT = 18;
+	const HOLD_GRACE_MS = 75;
+	const HOLD_TRIGGER_MS = 420;
+	const PRESS_PULSE_MS = 260;
+	const DRAG_THRESHOLD_PX = 8;
 	const TICK_COUNT = 24;
 	const TICKS = Array.from({ length: TICK_COUNT }, (_, idx) => ({
 		angle: idx * (360 / TICK_COUNT),
@@ -23,11 +31,53 @@
 
 	let dialElement: HTMLDivElement | null = null;
 	let dragging = $state(false);
+	let holding = $state(false);
+	let pressed = $state(false);
 	let visualAngle = $state(0);
 
 	let accumulatedDegrees = 0;
 	let lastPointerAngle: number | null = null;
 	let lastPointerY = 0;
+	let pointerStartX = 0;
+	let pointerStartY = 0;
+	let holdGraceTimer: ReturnType<typeof setTimeout> | null = null;
+	let holdTriggerTimer: ReturnType<typeof setTimeout> | null = null;
+	let pressPulseTimer: ReturnType<typeof setTimeout> | null = null;
+
+	function clearHoldTimers(): void {
+		if (holdGraceTimer !== null) {
+			clearTimeout(holdGraceTimer);
+			holdGraceTimer = null;
+		}
+		if (holdTriggerTimer !== null) {
+			clearTimeout(holdTriggerTimer);
+			holdTriggerTimer = null;
+		}
+		holding = false;
+	}
+
+	function clearPulseTimer(): void {
+		if (pressPulseTimer !== null) {
+			clearTimeout(pressPulseTimer);
+			pressPulseTimer = null;
+		}
+	}
+
+	function triggerPress(): void {
+		clearHoldTimers();
+		clearPulseTimer();
+		pressed = true;
+		onPress();
+		pressPulseTimer = setTimeout(() => {
+			pressed = false;
+			pressPulseTimer = null;
+		}, PRESS_PULSE_MS);
+	}
+
+	onDestroy(() => {
+		clearHoldTimers();
+		clearPulseTimer();
+	});
 
 	function getAngleFromCenter(
 		clientX: number,
@@ -56,17 +106,28 @@
 		const consumed = consumeDialDelta(accumulatedDegrees, deltaDeg, DEGREES_PER_DETENT);
 		accumulatedDegrees = consumed.remainderDegrees;
 		if (consumed.steps !== 0) {
+			clearHoldTimers();
 			onStep(consumed.steps);
 		}
 	}
 
 	function handlePointerDown(event: PointerEvent): void {
-		if (event.button !== 0 || count <= 0 || !dialElement) {
+		if (event.button !== 0 || !dialElement) {
 			return;
 		}
 		dragging = true;
 		dialElement.focus();
 		dialElement.setPointerCapture(event.pointerId);
+
+		pointerStartX = event.clientX;
+		pointerStartY = event.clientY;
+		clearHoldTimers();
+		holdGraceTimer = setTimeout(() => {
+			holding = true;
+		}, HOLD_GRACE_MS);
+		holdTriggerTimer = setTimeout(() => {
+			triggerPress();
+		}, HOLD_TRIGGER_MS);
 
 		const polar = getAngleFromCenter(event.clientX, event.clientY);
 		lastPointerAngle = polar && polar.radius >= 18 ? polar.angle : null;
@@ -77,6 +138,12 @@
 		if (!dragging) {
 			return;
 		}
+		if (
+			Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) > DRAG_THRESHOLD_PX
+		) {
+			clearHoldTimers();
+		}
+
 		const polar = getAngleFromCenter(event.clientX, event.clientY);
 		if (polar && polar.radius >= 18 && lastPointerAngle !== null) {
 			let delta = polar.angle - lastPointerAngle;
@@ -102,6 +169,7 @@
 			return;
 		}
 		dragging = false;
+		clearHoldTimers();
 		lastPointerAngle = null;
 		accumulatedDegrees = 0;
 		if (dialElement?.hasPointerCapture(event.pointerId)) {
@@ -110,6 +178,11 @@
 	}
 
 	function handleKeyDown(event: KeyboardEvent): void {
+		if (event.key === 'g' || event.key === 'G' || (event.key === 'Enter' && event.shiftKey)) {
+			event.preventDefault();
+			triggerPress();
+			return;
+		}
 		if (count <= 0) {
 			return;
 		}
@@ -193,6 +266,8 @@
 			{@attach attachDial}
 			class="rv-knob-dial"
 			data-dragging={dragging}
+			data-holding={holding}
+			data-pressed={pressed}
 			role="slider"
 			tabindex="0"
 			aria-label={MESSAGES.controls.tuningKnob}
@@ -209,6 +284,7 @@
 		>
 			<div class="rv-knob-outer" style:--rv-knob-angle="{visualAngle}deg">
 				<div class="rv-knob-cap">
+					<span class="rv-knob-hold-ring" aria-hidden="true"></span>
 					<span class="rv-knob-notch" aria-hidden="true"></span>
 					<span class="rv-knob-center-dot" aria-hidden="true"></span>
 				</div>
@@ -226,7 +302,14 @@
 		>
 			<Icon name="chevron-left" size={16} />
 		</button>
-		<span class="rv-knob-caption">Tune</span>
+		<button
+			type="button"
+			class="rv-knob-group-btn"
+			title={MESSAGES.controls.switchGroup}
+			onclick={triggerPress}
+		>
+			<span class="rv-knob-caption">{activeGroupLabel}</span>
+		</button>
 		<button
 			type="button"
 			class="rv-step-btn"

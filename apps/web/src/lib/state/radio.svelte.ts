@@ -1,14 +1,19 @@
 import {
 	CURATED_FALLBACK_STATIONS,
 	DEFAULT_BANDS,
+	DEFAULT_DIAL_GROUPS,
 	DEFAULT_PREFERENCES,
 	RadioBrowserProvider,
+	SKIN_DEFINITIONS,
 	createCustomStation,
+	cycleDialGroup,
+	getSkinDefinition,
 	indexToDialFraction,
 	stepDialIndex,
 	type AudioPlayer,
 	type BandId,
 	type CustomStationErrorCode,
+	type DialGroupId,
 	type FavoriteStation,
 	type HapticsAdapter,
 	type PlaybackState,
@@ -64,6 +69,7 @@ export class RadioController {
 	private readonly mediaSession: MediaSessionBridge;
 
 	public activeBand = $state<BandId>('listen');
+	public activeGroup = $state<DialGroupId>('featured');
 	public deckTab = $state<DeckTab>('dial');
 	public favorites = $state.raw<FavoriteStation[]>([]);
 	public presets = $state.raw<Station[]>([...CURATED_FALLBACK_STATIONS]);
@@ -88,8 +94,11 @@ export class RadioController {
 	public dialLoading = $state(false);
 
 	public readonly dialStations = $derived.by<Station[]>(() => {
-		if (this.favorites.length > 0) {
+		if (this.activeGroup === 'favorites') {
 			return this.favorites.map((item) => item.station);
+		}
+		if (this.activeGroup === 'recent') {
+			return this.recents.map((item) => item.station);
 		}
 		return this.presets;
 	});
@@ -178,10 +187,18 @@ export class RadioController {
 
 		this.favorites = favorites;
 		this.recents = recents;
-		this.preferences = prefs;
+		this.preferences = {
+			...prefs,
+			skin: getSkinDefinition(prefs.skin).id
+		};
 		this.activeBand = DEFAULT_BANDS.some((b) => b.id === prefs.lastBand && b.enabled)
 			? prefs.lastBand
 			: 'listen';
+		if (prefs.lastGroup && DEFAULT_DIAL_GROUPS.includes(prefs.lastGroup)) {
+			this.activeGroup = prefs.lastGroup;
+		} else {
+			this.activeGroup = favorites.length > 0 ? 'favorites' : 'featured';
+		}
 
 		this.audio.setVolume(prefs.volume);
 		this.audio.setMuted(prefs.muted);
@@ -201,7 +218,7 @@ export class RadioController {
 			}
 		}
 
-		if (favorites.length === 0) {
+		if (favorites.length === 0 || this.activeGroup === 'featured') {
 			void this.refreshTopPresets(restoredId);
 		}
 	}
@@ -368,17 +385,51 @@ export class RadioController {
 	}
 
 	public setSkin(skin: SkinId): void {
-		if (skin === this.preferences.skin) {
+		const validSkin = getSkinDefinition(skin).id;
+		if (validSkin === this.preferences.skin) {
 			return;
 		}
 		this.haptics.impact();
-		void this.updatePreferences({ skin });
+		void this.updatePreferences({ skin: validSkin });
 	}
 
-	public toggleSkin(): void {
-		const nextSkin: SkinId =
-			this.preferences.skin === 'braun-ivory' ? 'walnut-evening' : 'braun-ivory';
-		this.setSkin(nextSkin);
+	public cycleSkin(delta = 1): void {
+		const idx = SKIN_DEFINITIONS.findIndex((item) => item.id === this.preferences.skin);
+		const start = idx >= 0 ? idx : 0;
+		const nextIdx =
+			(((start + delta) % SKIN_DEFINITIONS.length) + SKIN_DEFINITIONS.length) %
+			SKIN_DEFINITIONS.length;
+		const nextSkin = SKIN_DEFINITIONS[nextIdx];
+		if (nextSkin) {
+			this.setSkin(nextSkin.id);
+		}
+	}
+
+	public cycleDialGroup(): void {
+		const next = cycleDialGroup(this.activeGroup, DEFAULT_DIAL_GROUPS);
+		this.setDialGroup(next);
+	}
+
+	public setDialGroup(group: DialGroupId): void {
+		if (group === this.activeGroup) {
+			return;
+		}
+		this.haptics.bandSwitch();
+		if (this.dialSettleTimer !== null) {
+			clearTimeout(this.dialSettleTimer);
+			this.dialSettleTimer = null;
+		}
+		this.activeGroup = group;
+		this.tunedStation = null;
+		this.currentIndex = 0;
+		void this.updatePreferences({ lastGroup: group });
+
+		const nextStation = this.dialStations[0];
+		this.mediaSession.update(nextStation, this.playbackState.status);
+		const status = this.playbackState.status;
+		if (nextStation && (status === 'playing' || status === 'loading' || status === 'buffering')) {
+			void this.playStationNow(nextStation);
+		}
 	}
 
 	public setBand(bandId: BandId): void {
@@ -477,6 +528,8 @@ export class RadioController {
 
 		await this.storage.saveFavorite(result.station);
 		this.favorites = await this.storage.getFavorites();
+		this.activeGroup = 'favorites';
+		void this.updatePreferences({ lastGroup: 'favorites' });
 		this.deckTab = 'dial';
 		await this.tuneToStation(result.station);
 		return true;
@@ -538,7 +591,7 @@ export class RadioController {
 			const current = this.activeStation;
 			this.presets = top;
 
-			if (this.favorites.length === 0) {
+			if (this.activeGroup === 'featured') {
 				if (current) {
 					const idx = top.findIndex((item) => item.id === current.id);
 					if (idx >= 0) {

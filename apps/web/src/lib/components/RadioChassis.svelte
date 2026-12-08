@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { SkinId } from '@radiovia/core';
+	import { SKIN_DEFINITIONS, type SkinId } from '@radiovia/core';
 	import type { Snippet } from 'svelte';
 	import { MESSAGES } from '../i18n/en';
 	import Icon from './Icon.svelte';
@@ -7,12 +7,19 @@
 	interface Props {
 		skin: SkinId;
 		clickSoundEnabled: boolean;
-		onToggleSkin: () => void;
+		onSelectSkin: (skin: SkinId) => void;
+		onNextSkin: () => void;
 		onToggleClickSound: () => void;
 		children: Snippet;
 	}
 
-	let { skin, clickSoundEnabled, onToggleSkin, onToggleClickSound, children }: Props = $props();
+	let { skin, clickSoundEnabled, onSelectSkin, onNextSkin, onToggleClickSound, children }: Props =
+		$props();
+
+	function handleSkinChange(event: Event): void {
+		const target = event.currentTarget as HTMLSelectElement;
+		onSelectSkin(target.value as SkinId);
+	}
 </script>
 
 <main class="rv-stage">
@@ -49,19 +56,33 @@
 					<span class="rv-icon-toggle-label">Click</span>
 				</button>
 
-				<button
-					type="button"
-					class="rv-icon-toggle"
-					aria-label={`${MESSAGES.controls.skinLabel}: ${MESSAGES.skins[skin]}`}
-					title={`${MESSAGES.controls.skinLabel}: ${MESSAGES.skins[skin]}`}
-					onclick={onToggleSkin}
-				>
-					<Icon name={skin === 'braun-ivory' ? 'moon' : 'sun'} size={16} />
-					<span class="rv-icon-toggle-label">{MESSAGES.skins[skin]}</span>
-				</button>
+				<div class="rv-skin-picker">
+					<Icon name="layers" size={15} />
+					<select
+						class="rv-skin-select"
+						aria-label={MESSAGES.controls.skinLabel}
+						value={skin}
+						onchange={handleSkinChange}
+					>
+						{#each SKIN_DEFINITIONS as def (def.id)}
+							<option value={def.id}>{MESSAGES.skins[def.id]}</option>
+						{/each}
+					</select>
+					<button
+						type="button"
+						class="rv-skin-next"
+						aria-label={MESSAGES.controls.nextSkin}
+						title={MESSAGES.controls.nextSkin}
+						onclick={onNextSkin}
+					>
+						<Icon name="chevron-right" size={15} />
+					</button>
+				</div>
 			</div>
 		</header>
 
-		{@render children()}
+		<div class="rv-body">
+			{@render children()}
+		</div>
 	</section>
 </main>

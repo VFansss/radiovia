@@ -1,0 +1,84 @@
+:root[data-skin='kitchen-tile'] {
+	--rv-color-scheme: light;
+
+	/* Glazed celadon ceramic & warm terracotta countertop tones */
+	--rv-backdrop: #c9d5cd;
+	--rv-backdrop-gradient: radial-gradient(ellipse at 50% 0%, #dce5df 0%, #bfcdc4 100%);
+
+	--rv-chassis-bg: #e7efe9;
+	--rv-chassis-surface: #d9e4dc;
+	--rv-chassis-well: #cad8ce;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.88);
+
+	--rv-ink: #1b2a22;
+	--rv-ink-muted: #3e5347;
+	--rv-ink-subtle: #485e51;
+
+	--rv-border: #afc2b5;
+	--rv-border-strong: #8da696;
+	--rv-grille-dot: #98b0a0;
+
+	--rv-accent: #b24728;
+	--rv-accent-hover: #993b20;
+	--rv-accent-ink: #ffffff;
+	--rv-accent-soft: rgba(178, 71, 40, 0.14);
+	--rv-needle: #c75332;
+	--rv-focus-ring: #993b20;
+
+	/* Deep glazed forest readout */
+	--rv-display-bg: #16241f;
+	--rv-display-bevel: #0b1411;
+	--rv-display-ink: #f7dfba;
+	--rv-display-muted: #c2d4ca;
+	--rv-display-pill-bg: rgba(247, 223, 186, 0.1);
+	--rv-display-pill-border: rgba(247, 223, 186, 0.22);
+	--rv-display-scale-tick: rgba(247, 223, 186, 0.34);
+
+	--rv-knob-well: #cad8ce;
+	--rv-knob-outer: #26362e;
+	--rv-knob-knurl: #17221d;
+	--rv-knob-cap-top: #fafcfa;
+	--rv-knob-cap-bottom: #dfeae2;
+	--rv-knob-cap-border: #b5c7ba;
+	--rv-knob-tick: #6c8475;
+	--rv-knob-tick-active: #b24728;
+
+	--rv-deck-bg: #dae4dd;
+	--rv-row-bg: #f3f7f4;
+	--rv-row-hover: #fbfdfb;
+	--rv-row-active-bg: #fff5ef;
+	--rv-row-active-border: #b24728;
+
+	--rv-radius-chassis: 30px;
+	--rv-radius-display: 18px;
+	--rv-radius-control: 14px;
+}
+
+/* Kitchen countertop totem: dial knob crowned above the display + ceramic station tiles */
+:root[data-skin='kitchen-tile'] .rv-radio {
+	max-width: 700px;
+}
+
+:root[data-skin='kitchen-tile'] .rv-faceplate {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto auto;
+	grid-template-areas:
+		'knob'
+		'display'
+		'bands';
+	gap: 16px;
+	align-items: center;
+}
+
+:root[data-skin='kitchen-tile'] .rv-area-knob {
+	padding-left: 0;
+}
+
+@media (min-width: 560px) {
+	:root[data-skin='kitchen-tile'] .rv-station-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		max-height: 290px;
+	}
+}

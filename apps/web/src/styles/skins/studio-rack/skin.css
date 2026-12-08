@@ -1,0 +1,109 @@
+:root[data-skin='studio-rack'] {
+	--rv-color-scheme: light;
+
+	/* 19-inch brushed studio aluminum faceplate + teal VFD glass */
+	--rv-backdrop: #b8c0c9;
+	--rv-backdrop-gradient: linear-gradient(180deg, #cad1d9 0%, #adb6c0 100%);
+
+	--rv-chassis-bg: #dce2e8;
+	--rv-chassis-surface: #cfd6de;
+	--rv-chassis-well: #bec7d1;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.85);
+
+	--rv-ink: #131920;
+	--rv-ink-muted: #404a54;
+	--rv-ink-subtle: #4f5b66;
+
+	--rv-border: #a5b0bc;
+	--rv-border-strong: #8794a3;
+	--rv-grille-dot: #8c98a6;
+
+	--rv-accent: #0b5ed7;
+	--rv-accent-hover: #094db3;
+	--rv-accent-ink: #ffffff;
+	--rv-accent-soft: rgba(11, 94, 215, 0.14);
+	--rv-needle: #1379f3;
+	--rv-focus-ring: #094db3;
+
+	/* Cyan/aqua broadcast VFD readout */
+	--rv-display-bg: #0c171b;
+	--rv-display-bevel: #060b0d;
+	--rv-display-ink: #72ece7;
+	--rv-display-muted: #a6cfd1;
+	--rv-display-pill-bg: rgba(114, 236, 231, 0.11);
+	--rv-display-pill-border: rgba(114, 236, 231, 0.24);
+	--rv-display-scale-tick: rgba(114, 236, 231, 0.34);
+
+	--rv-led-playing: #4ef0b8;
+
+	--rv-knob-well: #c0c9d3;
+	--rv-knob-outer: #212830;
+	--rv-knob-knurl: #11161b;
+	--rv-knob-cap-top: #e8edf2;
+	--rv-knob-cap-bottom: #c8d1db;
+	--rv-knob-cap-border: #9da8b5;
+	--rv-knob-tick: #606c78;
+	--rv-knob-tick-active: #0b5ed7;
+
+	--rv-deck-bg: #d1d8e0;
+	--rv-row-bg: #e7ecf1;
+	--rv-row-hover: #f3f6f9;
+	--rv-row-active-bg: #eef5ff;
+	--rv-row-active-border: #0b5ed7;
+
+	--rv-radius-chassis: 8px;
+	--rv-radius-display: 6px;
+	--rv-radius-control: 5px;
+}
+
+:root[data-skin='studio-rack'] .rv-radio {
+	max-width: 1080px;
+}
+
+:root[data-skin='studio-rack'] .rv-led[data-status='playing'] {
+	box-shadow: 0 0 8px rgba(78, 240, 184, 0.65);
+}
+
+:root[data-skin='studio-rack'] .rv-speaker-grille {
+	width: 156px;
+	border-radius: 3px;
+}
+
+@media (min-width: 760px) {
+	:root[data-skin='studio-rack'] .rv-faceplate {
+		grid-template-columns: 164px minmax(0, 1.48fr) 238px;
+		grid-template-rows: auto;
+		grid-template-areas: 'bands display knob';
+		gap: 18px 22px;
+		align-items: stretch;
+	}
+
+	:root[data-skin='studio-rack'] .rv-area-bands {
+		display: flex;
+		flex-direction: column;
+	}
+
+	:root[data-skin='studio-rack'] .rv-band-switch {
+		grid-template-columns: 1fr;
+		flex: 1;
+		gap: 6px;
+		padding: 6px;
+	}
+
+	:root[data-skin='studio-rack'] .rv-band-option {
+		justify-content: flex-start;
+		padding: 10px 12px;
+	}
+
+	:root[data-skin='studio-rack'] .rv-area-knob {
+		align-self: center;
+		padding-left: 0;
+	}
+
+	:root[data-skin='studio-rack'] .rv-station-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		max-height: 290px;
+	}
+}

@@ -11,9 +11,10 @@
 
 .rv-header {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 16px;
+	gap: 10px 14px;
 	padding-bottom: 14px;
 	border-bottom: 1px solid var(--rv-border);
 }
@@ -50,8 +51,9 @@
 .rv-header-tools {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 8px;
 	flex-shrink: 0;
+	min-width: 0;
 }
 
 /* Perforated Braun-style acoustic grille */
@@ -113,4 +115,83 @@
 	.rv-icon-toggle-label {
 		display: inline;
 	}
+}
+
+.rv-skin-picker {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.rv-skin-select {
+	min-height: 36px;
+	max-width: 132px;
+	padding: 6px 26px 6px 10px;
+	border: 1px solid var(--rv-border);
+	border-radius: var(--rv-radius-control);
+	background-color: var(--rv-chassis-surface);
+	color: var(--rv-ink);
+	box-shadow: var(--rv-shadow-button);
+	font-family: inherit;
+	font-size: 0.8rem;
+	font-weight: 600;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	background-image:
+		linear-gradient(45deg, transparent 50%, var(--rv-ink-muted) 50%),
+		linear-gradient(135deg, var(--rv-ink-muted) 50%, transparent 50%);
+	background-position:
+		calc(100% - 13px) 50%,
+		calc(100% - 8px) 50%;
+	background-size:
+		5px 5px,
+		5px 5px;
+	background-repeat: no-repeat;
+	text-overflow: ellipsis;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease;
+}
+
+@media (min-width: 520px) {
+	.rv-skin-select {
+		max-width: 186px;
+	}
+}
+
+.rv-skin-select:hover {
+	border-color: var(--rv-border-strong);
+}
+
+.rv-skin-select option {
+	background-color: var(--rv-chassis-surface);
+	color: var(--rv-ink);
+}
+
+.rv-skin-next {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: var(--rv-radius-control);
+	background: var(--rv-chassis-surface);
+	border: 1px solid var(--rv-border);
+	box-shadow: var(--rv-shadow-button);
+	color: var(--rv-ink);
+	flex-shrink: 0;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease,
+		transform 100ms ease;
+}
+
+.rv-skin-next:hover {
+	border-color: var(--rv-border-strong);
+}
+
+.rv-skin-next:active {
+	transform: translateY(1px);
 }

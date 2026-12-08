@@ -1,4 +1,10 @@
-import type { BandId, CustomStationErrorCode, PlaybackErrorCode, SkinId } from '@radiovia/core';
+import type {
+	BandId,
+	CustomStationErrorCode,
+	DialGroupId,
+	PlaybackErrorCode,
+	SkinId
+} from '@radiovia/core';
 
 /**
  * Centralized English UI copy dictionary (ADR-08).
@@ -14,7 +20,7 @@ export const MESSAGES = {
 		play: 'Play',
 		stop: 'Stop',
 		tuningKnob: 'Tuning dial',
-		tuningKnobHint: 'Turn to tune stations, press Enter to play or pause',
+		tuningKnobHint: 'Turn to tune stations, press and hold to switch group, Enter to play or stop',
 		volume: 'Volume',
 		mute: 'Mute',
 		unmute: 'Unmute',
@@ -24,11 +30,26 @@ export const MESSAGES = {
 		clickSoundOff: 'Dial click sound off',
 		retry: 'Retry',
 		nextStation: 'Next station',
-		skinLabel: 'Appearance'
+		skinLabel: 'Appearance',
+		nextSkin: 'Next layout skin',
+		switchGroup: 'Hold knob or tap to switch station group'
 	},
+	groups: {
+		featured: 'Featured',
+		favorites: 'Saved',
+		recent: 'Recent'
+	} satisfies Record<DialGroupId, string>,
 	skins: {
-		'braun-ivory': 'Daylight Ivory',
-		'walnut-evening': 'Evening Walnut'
+		'braun-ivory': 'Braun Ivory',
+		'walnut-evening': 'Walnut Evening',
+		'am-fm-piano': 'AM·FM Piano',
+		'pocket-vertical': 'Pocket Handheld',
+		'studio-rack': 'Studio Rack',
+		'field-sampler': 'Field Console',
+		'bedside-clock': 'Bedside Night',
+		'kitchen-tile': 'Ceramic Counter',
+		'car-headunit': 'Classic Dash',
+		'editorial-mono': 'Swiss Split'
 	} satisfies Record<SkinId, string>,
 	bands: {
 		listen: {
@@ -66,6 +87,8 @@ export const MESSAGES = {
 		buffering: 'Buffering…',
 		error: 'Signal Lost',
 		noStation: 'Turn the dial to pick a station',
+		groupEmptyFavorites: 'No saved stations yet — tap Save or hold the knob to switch group',
+		groupEmptyRecent: 'No recent stations yet — hold the knob to switch group',
 		presetBadge: 'Preset',
 		favoriteBadge: 'Saved',
 		hlsBadge: 'HLS',

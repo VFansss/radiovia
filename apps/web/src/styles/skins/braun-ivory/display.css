@@ -21,9 +21,10 @@
 
 .rv-display-top {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
+	gap: 6px 10px;
 }
 
 .rv-status-badge {
@@ -71,6 +72,42 @@
 	}
 }
 
+.rv-display-top-right {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.rv-group-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 9px;
+	border-radius: var(--rv-radius-pill);
+	background: var(--rv-display-pill-bg);
+	border: 1px solid var(--rv-display-pill-border);
+	color: var(--rv-display-ink);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease,
+		transform 100ms ease;
+}
+
+.rv-group-pill:hover {
+	border-color: var(--rv-needle);
+	background: var(--rv-accent-soft);
+}
+
+.rv-group-pill:active {
+	transform: translateY(1px);
+}
+
 .rv-dial-counter {
 	font-family: var(--rv-font-mono);
 	font-variant-numeric: tabular-nums;
@@ -94,6 +131,13 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+.rv-station-name[data-empty='true'] {
+	white-space: normal;
+	font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+	font-weight: 500;
+	color: var(--rv-display-muted);
 }
 
 .rv-station-meta {

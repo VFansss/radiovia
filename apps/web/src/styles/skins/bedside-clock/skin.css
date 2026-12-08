@@ -1,0 +1,105 @@
+:root[data-skin='bedside-clock'] {
+	--rv-color-scheme: dark;
+
+	/* Low-glare obsidian bedside cloth & warm dimmer amber */
+	--rv-backdrop: #0b0c10;
+	--rv-backdrop-gradient: radial-gradient(circle at 50% 18%, #1a1d26 0%, #090a0e 100%);
+
+	--rv-chassis-bg: #171920;
+	--rv-chassis-surface: #222530;
+	--rv-chassis-well: #111319;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.06);
+
+	--rv-ink: #eeecf5;
+	--rv-ink-muted: #b6b4c7;
+	--rv-ink-subtle: #aaa8bc;
+
+	--rv-border: #2e3240;
+	--rv-border-strong: #43485c;
+	--rv-grille-dot: #343848;
+
+	--rv-accent: #e89f48;
+	--rv-accent-hover: #f2aa55;
+	--rv-accent-ink: #1a1206;
+	--rv-accent-soft: rgba(232, 159, 72, 0.16);
+	--rv-needle: #f2ab52;
+	--rv-focus-ring: #f2ab52;
+
+	/* Gentle bedside clock display */
+	--rv-display-bg: #0c0d12;
+	--rv-display-bevel: #06070a;
+	--rv-display-ink: #f6c27c;
+	--rv-display-muted: #bbb8cb;
+	--rv-display-pill-bg: rgba(246, 194, 124, 0.1);
+	--rv-display-pill-border: rgba(246, 194, 124, 0.22);
+	--rv-display-scale-tick: rgba(246, 194, 124, 0.34);
+
+	--rv-led-playing: #f2ab52;
+
+	--rv-knob-well: #111319;
+	--rv-knob-outer: #2b2f3c;
+	--rv-knob-knurl: #181a22;
+	--rv-knob-cap-top: #383d4c;
+	--rv-knob-cap-bottom: #262934;
+	--rv-knob-cap-border: #484e60;
+	--rv-knob-tick: #6e7388;
+	--rv-knob-tick-active: #f2ab52;
+
+	--rv-deck-bg: #14161c;
+	--rv-row-bg: #1e212a;
+	--rv-row-hover: #272b36;
+	--rv-row-active-bg: #2a2319;
+	--rv-row-active-border: #e89f48;
+	--rv-warn-bg: rgba(232, 159, 72, 0.18);
+	--rv-warn-ink: #f9cf96;
+	--rv-warn-border: rgba(232, 159, 72, 0.42);
+
+	--rv-shadow-chassis:
+		0 24px 52px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 var(--rv-chassis-highlight);
+	--rv-shadow-well: inset 0 2px 6px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(0, 0, 0, 0.24);
+	--rv-shadow-button: 0 2px 5px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+	--rv-shadow-knob: 0 14px 24px -6px rgba(0, 0, 0, 0.62), 0 4px 10px rgba(0, 0, 0, 0.42);
+
+	--rv-radius-chassis: 26px;
+	--rv-radius-display: 18px;
+}
+
+:root[data-skin='bedside-clock'] .rv-radio {
+	max-width: 780px;
+}
+
+:root[data-skin='bedside-clock'] .rv-station-name {
+	font-size: clamp(1.3rem, 2.7vw, 1.75rem);
+}
+
+:root[data-skin='bedside-clock'] .rv-led[data-status='playing'] {
+	box-shadow: 0 0 10px rgba(242, 171, 82, 0.6);
+}
+
+@media (min-width: 720px) {
+	:root[data-skin='bedside-clock'] .rv-faceplate {
+		grid-template-columns: minmax(236px, 0.96fr) minmax(0, 1.14fr);
+		grid-template-rows: auto auto;
+		grid-template-areas:
+			'display display'
+			'knob bands';
+		gap: 18px 24px;
+		align-items: center;
+	}
+
+	:root[data-skin='bedside-clock'] .rv-area-knob {
+		padding-left: 0;
+	}
+
+	:root[data-skin='bedside-clock'] .rv-band-switch {
+		grid-template-columns: 1fr;
+		gap: 8px;
+		padding: 8px;
+	}
+
+	:root[data-skin='bedside-clock'] .rv-band-option {
+		justify-content: flex-start;
+		min-height: 48px;
+		padding: 10px 14px;
+	}
+}

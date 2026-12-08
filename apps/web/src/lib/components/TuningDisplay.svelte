@@ -1,17 +1,19 @@
 <script lang="ts">
-	import type { PlaybackState, Station } from '@radiovia/core';
+	import type { DialGroupId, PlaybackState, Station } from '@radiovia/core';
 	import { MESSAGES } from '../i18n/en';
 	import Icon from './Icon.svelte';
 
 	interface Props {
 		station?: Station;
 		playback: PlaybackState;
+		activeGroup: DialGroupId;
 		dialFraction: number;
 		dialIndex: number;
 		dialCount: number;
 		isFavorite: boolean;
 		onTogglePlay: () => void;
 		onToggleFavorite: () => void;
+		onCycleGroup: () => void;
 		onRetry: () => void;
 		onNext: () => void;
 		onVolumeChange: (volume: number) => void;
@@ -21,12 +23,14 @@
 	let {
 		station,
 		playback,
+		activeGroup,
 		dialFraction,
 		dialIndex,
 		dialCount,
 		isFavorite,
 		onTogglePlay,
 		onToggleFavorite,
+		onCycleGroup,
 		onRetry,
 		onNext,
 		onVolumeChange,
@@ -45,6 +49,16 @@
 			? MESSAGES.playbackErrors[playback.errorCode]
 			: null
 	);
+
+	let emptyCopy = $derived.by(() => {
+		if (activeGroup === 'favorites') {
+			return MESSAGES.status.groupEmptyFavorites;
+		}
+		if (activeGroup === 'recent') {
+			return MESSAGES.status.groupEmptyRecent;
+		}
+		return MESSAGES.status.noStation;
+	});
 
 	let formattedPosition = $derived.by(() => {
 		if (dialCount <= 0) {
@@ -70,12 +84,24 @@
 				<span class="rv-led" data-status={playback.status} aria-hidden="true"></span>
 				<span>{statusLabel}</span>
 			</span>
-			<span class="rv-dial-counter">{formattedPosition}</span>
+
+			<div class="rv-display-top-right">
+				<button
+					type="button"
+					class="rv-group-pill"
+					title={MESSAGES.controls.switchGroup}
+					aria-label={`${MESSAGES.controls.switchGroup}: ${MESSAGES.groups[activeGroup]}`}
+					onclick={onCycleGroup}
+				>
+					{MESSAGES.groups[activeGroup]}
+				</button>
+				<span class="rv-dial-counter">{formattedPosition}</span>
+			</div>
 		</div>
 
 		<div class="rv-station-readout">
-			<div class="rv-station-name">
-				{station ? station.name : MESSAGES.status.noStation}
+			<div class="rv-station-name" data-empty={!station}>
+				{station ? station.name : emptyCopy}
 			</div>
 			<div class="rv-station-meta">
 				{#if station}

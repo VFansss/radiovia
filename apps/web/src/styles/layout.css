@@ -12,17 +12,48 @@
 	max-width: 860px;
 }
 
-.rv-faceplate {
+.rv-body {
 	display: grid;
-	grid-template-columns: 1fr;
-	gap: 20px;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		'faceplate'
+		'companion';
+	gap: 16px;
+}
+
+.rv-faceplate {
+	grid-area: faceplate;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-areas:
+		'display'
+		'bands'
+		'knob';
+	gap: 16px;
 	align-items: center;
 }
 
-.rv-primary-column {
+.rv-area-display {
+	grid-area: display;
+	min-width: 0;
+}
+
+.rv-area-bands {
+	grid-area: bands;
+	min-width: 0;
+}
+
+.rv-area-knob {
+	grid-area: knob;
+	min-width: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	align-items: center;
+	justify-content: center;
+}
+
+.rv-companion {
+	grid-area: companion;
 	min-width: 0;
 }
 
@@ -32,6 +63,7 @@
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
+	width: 100%;
 }
 
 @media (min-width: 720px) {
@@ -41,11 +73,16 @@
 
 	.rv-faceplate {
 		grid-template-columns: minmax(0, 1.42fr) minmax(240px, 0.98fr);
-		gap: 28px;
-		align-items: stretch;
+		grid-template-rows: auto 1fr;
+		grid-template-areas:
+			'display knob'
+			'bands knob';
+		gap: 14px 28px;
+		align-items: start;
 	}
 
-	.rv-dial-column {
+	.rv-area-knob {
+		align-self: center;
 		padding-left: 8px;
 	}
 }

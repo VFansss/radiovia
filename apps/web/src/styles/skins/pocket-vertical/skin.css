@@ -1,0 +1,101 @@
+:root[data-skin='pocket-vertical'] {
+	--rv-color-scheme: dark;
+
+	/* Compact dark graphite handheld transistor radio */
+	--rv-backdrop: #151719;
+	--rv-backdrop-gradient: radial-gradient(circle at 50% 10%, #24282c 0%, #111315 100%);
+
+	--rv-chassis-bg: #23262a;
+	--rv-chassis-surface: #2e3237;
+	--rv-chassis-well: #181a1d;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.08);
+
+	--rv-ink: #f1efe9;
+	--rv-ink-muted: #b7b5ad;
+	--rv-ink-subtle: #aaa8a0;
+
+	--rv-border: #3c4148;
+	--rv-border-strong: #535962;
+	--rv-grille-dot: #464c54;
+
+	--rv-accent: #e08d2d;
+	--rv-accent-hover: #eb9a3b;
+	--rv-accent-ink: #17120a;
+	--rv-accent-soft: rgba(224, 141, 45, 0.18);
+	--rv-needle: #f09e3d;
+	--rv-focus-ring: #f09e3d;
+
+	/* Backlit olive-green pocket LCD */
+	--rv-display-bg: #15211a;
+	--rv-display-bevel: #0b120e;
+	--rv-display-ink: #d1ebb2;
+	--rv-display-muted: #9eb989;
+	--rv-display-pill-bg: rgba(209, 235, 178, 0.1);
+	--rv-display-pill-border: rgba(209, 235, 178, 0.24);
+	--rv-display-scale-tick: rgba(209, 235, 178, 0.35);
+
+	--rv-knob-well: #17191c;
+	--rv-knob-outer: #34383e;
+	--rv-knob-knurl: #1e2125;
+	--rv-knob-cap-top: #464b52;
+	--rv-knob-cap-bottom: #2f3339;
+	--rv-knob-cap-border: #555b63;
+	--rv-knob-tick: #7c8088;
+	--rv-knob-tick-active: #f09e3d;
+
+	--rv-deck-bg: #1c1f23;
+	--rv-row-bg: #262a2f;
+	--rv-row-hover: #2f343b;
+	--rv-row-active-bg: #322c23;
+	--rv-row-active-border: #e08d2d;
+	--rv-warn-bg: rgba(224, 141, 45, 0.18);
+	--rv-warn-ink: #f6c98b;
+	--rv-warn-border: rgba(224, 141, 45, 0.42);
+
+	--rv-shadow-chassis:
+		0 28px 56px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04),
+		inset 0 1px 0 var(--rv-chassis-highlight);
+	--rv-shadow-well: inset 0 2px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+	--rv-shadow-button: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	--rv-shadow-knob: 0 14px 26px -6px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4);
+
+	--rv-radius-chassis: 28px;
+	--rv-radius-display: 14px;
+	--rv-radius-control: 10px;
+}
+
+/* Deliberate compact vertical monolith even on desktop */
+:root[data-skin='pocket-vertical'] .rv-radio {
+	max-width: 440px;
+}
+
+:root[data-skin='pocket-vertical'] .rv-speaker-grille {
+	display: none;
+}
+
+:root[data-skin='pocket-vertical'] .rv-faceplate {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto auto;
+	grid-template-areas:
+		'display'
+		'knob'
+		'bands';
+	gap: 16px;
+	align-items: center;
+}
+
+:root[data-skin='pocket-vertical'] .rv-area-knob {
+	padding-left: 0;
+}
+
+:root[data-skin='pocket-vertical'] .rv-deck-tab {
+	font-size: 0.78rem;
+	padding: 6px 4px;
+	gap: 4px;
+}
+
+:root[data-skin='pocket-vertical'] .rv-volume-group {
+	margin-left: 0;
+	flex: 1 1 100%;
+	justify-content: space-between;
+}

@@ -78,8 +78,10 @@ export class WebHapticsAdapter implements HapticsAdapter {
 		this.vibrateFn =
 			options.vibrateFn ??
 			((ms: number) => {
-				if (typeof globalThis.navigator?.vibrate === 'function') {
-					globalThis.navigator.vibrate(ms);
+				const nav = globalThis.navigator as
+					(Navigator & { userActivation?: { hasBeenActive?: boolean } }) | undefined;
+				if (typeof nav?.vibrate === 'function' && nav.userActivation?.hasBeenActive !== false) {
+					nav.vibrate(ms);
 				}
 			});
 		this.createAudioContext = options.createAudioContext ?? defaultCreateAudioContext;

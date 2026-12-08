@@ -1,0 +1,85 @@
+:root[data-skin='field-sampler'] {
+	--rv-color-scheme: light;
+
+	/* Modular anodized putty hardware + left encoder console */
+	--rv-backdrop: #d4d6da;
+	--rv-backdrop-gradient: linear-gradient(180deg, #e2e4e8 0%, #c8cbd1 100%);
+
+	--rv-chassis-bg: #eceef1;
+	--rv-chassis-surface: #e0e3e7;
+	--rv-chassis-well: #cfd3da;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.9);
+
+	--rv-ink: #14171c;
+	--rv-ink-muted: #464c56;
+	--rv-ink-subtle: #585f6b;
+
+	--rv-border: #b6bcc6;
+	--rv-border-strong: #949ca8;
+	--rv-grille-dot: #9aa2ae;
+
+	--rv-accent: #c83e18;
+	--rv-accent-hover: #ad3412;
+	--rv-accent-ink: #ffffff;
+	--rv-accent-soft: rgba(200, 62, 24, 0.14);
+	--rv-needle: #e04a20;
+	--rv-focus-ring: #1f5fd6;
+
+	/* Crisp OLED instrument screen */
+	--rv-display-bg: #111318;
+	--rv-display-bevel: #07080a;
+	--rv-display-ink: #ffffff;
+	--rv-display-muted: #b7c0ce;
+	--rv-display-pill-bg: rgba(255, 255, 255, 0.1);
+	--rv-display-pill-border: rgba(255, 255, 255, 0.22);
+	--rv-display-scale-tick: rgba(255, 255, 255, 0.34);
+
+	--rv-knob-well: #cfd3da;
+	--rv-knob-outer: #20242c;
+	--rv-knob-knurl: #111419;
+	--rv-knob-cap-top: #f7f8fa;
+	--rv-knob-cap-bottom: #dcdfe5;
+	--rv-knob-cap-border: #b7bec8;
+	--rv-knob-tick: #6e7582;
+	--rv-knob-tick-active: #c83e18;
+
+	--rv-deck-bg: #e2e5ea;
+	--rv-row-bg: #f4f6f8;
+	--rv-row-hover: #ffffff;
+	--rv-row-active-bg: #fff5f1;
+	--rv-row-active-border: #c83e18;
+
+	--rv-radius-chassis: 10px;
+	--rv-radius-display: 8px;
+	--rv-radius-control: 6px;
+}
+
+:root[data-skin='field-sampler'] .rv-faceplate {
+	grid-template-areas:
+		'knob'
+		'display'
+		'bands';
+}
+
+:root[data-skin='field-sampler'] .rv-band-option[data-selected='true'] {
+	background: #14171c;
+	color: #ffffff;
+}
+
+@media (min-width: 720px) {
+	:root[data-skin='field-sampler'] .rv-faceplate {
+		grid-template-columns: minmax(232px, 0.94fr) minmax(0, 1.46fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas:
+			'knob display'
+			'knob bands';
+		gap: 14px 26px;
+		align-items: start;
+	}
+
+	:root[data-skin='field-sampler'] .rv-area-knob {
+		align-self: center;
+		padding-left: 0;
+		padding-right: 8px;
+	}
+}
