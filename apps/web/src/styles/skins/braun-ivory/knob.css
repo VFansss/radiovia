@@ -1,0 +1,170 @@
+.rv-knob-stage {
+	position: relative;
+	width: 220px;
+	height: 220px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@media (max-width: 480px) {
+	.rv-knob-stage {
+		width: 196px;
+		height: 196px;
+	}
+}
+
+.rv-knob-ticks {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.rv-knob-tick {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 2px;
+	height: 8px;
+	background: var(--rv-knob-tick);
+	border-radius: 2px;
+	transform-origin: center;
+	transform: translate(-50%, -50%) rotate(var(--rv-tick-angle, 0deg)) translateY(-102px);
+	opacity: 0.55;
+}
+
+.rv-knob-tick[data-major='true'] {
+	height: 11px;
+	width: 2.5px;
+	opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+	.rv-knob-tick {
+		transform: translate(-50%, -50%) rotate(var(--rv-tick-angle, 0deg)) translateY(-90px);
+	}
+}
+
+.rv-knob-dial {
+	position: relative;
+	width: 176px;
+	height: 176px;
+	border-radius: 50%;
+	padding: 12px;
+	background: var(--rv-knob-well);
+	box-shadow: var(--rv-shadow-well);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+@media (max-width: 480px) {
+	.rv-knob-dial {
+		width: 156px;
+		height: 156px;
+		padding: 10px;
+	}
+}
+
+.rv-knob-dial[data-dragging='true'] {
+	cursor: grabbing;
+}
+
+.rv-knob-outer {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	padding: 15px;
+	background:
+		repeating-conic-gradient(
+			from 0deg,
+			var(--rv-knob-outer) 0deg 4deg,
+			var(--rv-knob-knurl) 4deg 8deg
+		),
+		var(--rv-knob-outer);
+	box-shadow: var(--rv-shadow-knob);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transform: rotate(var(--rv-knob-angle, 0deg));
+	transition: transform 70ms linear;
+}
+
+.rv-knob-dial[data-dragging='true'] .rv-knob-outer {
+	transition: none;
+}
+
+.rv-knob-cap {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background: linear-gradient(145deg, var(--rv-knob-cap-top) 0%, var(--rv-knob-cap-bottom) 100%);
+	border: 1px solid var(--rv-knob-cap-border);
+	box-shadow:
+		inset 0 2px 3px rgba(255, 255, 255, 0.55),
+		0 2px 6px rgba(0, 0, 0, 0.35);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.rv-knob-notch {
+	position: absolute;
+	top: 10px;
+	left: 50%;
+	width: 5px;
+	height: 26px;
+	border-radius: 999px;
+	background: var(--rv-needle);
+	transform: translateX(-50%);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.rv-knob-center-dot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--rv-knob-outer);
+	opacity: 0.22;
+}
+
+.rv-knob-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.rv-step-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 32px;
+	border-radius: 8px;
+	background: var(--rv-chassis-surface);
+	border: 1px solid var(--rv-border);
+	box-shadow: var(--rv-shadow-button);
+	color: var(--rv-ink);
+}
+
+.rv-step-btn:hover:not(:disabled) {
+	background: var(--rv-row-hover);
+	border-color: var(--rv-border-strong);
+}
+
+.rv-step-btn:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+.rv-knob-caption {
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--rv-ink-muted);
+}

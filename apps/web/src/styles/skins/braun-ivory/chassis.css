@@ -1,0 +1,116 @@
+.rv-chassis {
+	background: var(--rv-chassis-bg);
+	border: 1px solid var(--rv-border);
+	border-radius: var(--rv-radius-chassis);
+	box-shadow: var(--rv-shadow-chassis);
+	padding: clamp(16px, 2.4vw, 24px);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.rv-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--rv-border);
+}
+
+.rv-brand {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.rv-wordmark {
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	color: var(--rv-ink);
+}
+
+.rv-wordmark-split {
+	font-weight: 700;
+}
+
+.rv-wordmark-dot {
+	color: var(--rv-needle);
+	margin: 0 1px;
+}
+
+.rv-tagline {
+	font-size: 0.8125rem;
+	color: var(--rv-ink-muted);
+}
+
+.rv-header-tools {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+/* Perforated Braun-style acoustic grille */
+.rv-speaker-grille {
+	display: none;
+	width: 108px;
+	height: 30px;
+	border-radius: 6px;
+	background-image: radial-gradient(circle, var(--rv-grille-dot) 1.5px, transparent 1.7px);
+	background-size: 7px 7px;
+	background-position: 2px 2px;
+}
+
+@media (min-width: 640px) {
+	.rv-speaker-grille {
+		display: block;
+	}
+}
+
+.rv-icon-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 11px;
+	border-radius: var(--rv-radius-control);
+	background: var(--rv-chassis-surface);
+	border: 1px solid var(--rv-border);
+	box-shadow: var(--rv-shadow-button);
+	color: var(--rv-ink);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease,
+		transform 90ms ease;
+}
+
+.rv-icon-toggle:hover {
+	background: var(--rv-row-hover);
+	border-color: var(--rv-border-strong);
+}
+
+.rv-icon-toggle:active {
+	transform: translateY(1px);
+}
+
+.rv-icon-toggle[data-active='true'] {
+	background: var(--rv-chassis-well);
+	box-shadow: var(--rv-shadow-well);
+}
+
+.rv-icon-toggle-label {
+	display: none;
+}
+
+@media (min-width: 520px) {
+	.rv-icon-toggle-label {
+		display: inline;
+	}
+}

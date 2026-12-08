@@ -1,0 +1,83 @@
+:root {
+	--rv-color-scheme: light;
+
+	--rv-font-sans:
+		'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+	--rv-font-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+	/* Tabletop & warm domestic housing */
+	--rv-backdrop: #dad0c0;
+	--rv-backdrop-gradient: radial-gradient(ellipse at 50% 0%, #eae2d4 0%, #d3c8b6 100%);
+
+	--rv-chassis-bg: #f3ece0;
+	--rv-chassis-surface: #e8dfd0;
+	--rv-chassis-well: #dfd4c3;
+	--rv-chassis-highlight: rgba(255, 255, 255, 0.85);
+
+	--rv-ink: #221e1a;
+	--rv-ink-muted: #585046;
+	--rv-ink-subtle: #696054;
+
+	--rv-border: #cbbda8;
+	--rv-border-strong: #b4a38c;
+	--rv-grille-dot: #b7a893;
+
+	/* Hardware accents (button fill keeps >= 4.5:1 contrast with white text) */
+	--rv-accent: #c44418;
+	--rv-accent-hover: #ad3911;
+	--rv-accent-ink: #ffffff;
+	--rv-accent-soft: rgba(212, 81, 33, 0.16);
+	--rv-needle: #e25828;
+	--rv-focus-ring: #b83d14;
+
+	/* Recessed display window */
+	--rv-display-bg: #1c1916;
+	--rv-display-bevel: #0f0d0b;
+	--rv-display-ink: #f7ce80;
+	--rv-display-muted: #d2c4ac;
+	--rv-display-pill-bg: rgba(255, 245, 224, 0.1);
+	--rv-display-pill-border: rgba(255, 245, 224, 0.18);
+	--rv-display-scale-tick: rgba(246, 224, 180, 0.34);
+	--rv-display-error-bg: rgba(217, 74, 56, 0.18);
+	--rv-display-error-border: rgba(255, 134, 114, 0.45);
+	--rv-display-error-ink: #ffd0c8;
+
+	/* LEDs */
+	--rv-led-idle: #877d6e;
+	--rv-led-loading: #f0b548;
+	--rv-led-playing: #eb6636;
+	--rv-led-error: #ff6e5e;
+
+	/* Tactile rotary knob */
+	--rv-knob-well: #dcd0be;
+	--rv-knob-outer: #282420;
+	--rv-knob-knurl: #191614;
+	--rv-knob-cap-top: #faf5ec;
+	--rv-knob-cap-bottom: #e3d7c3;
+	--rv-knob-cap-border: #cabba4;
+	--rv-knob-tick: #8c7d6b;
+	--rv-knob-tick-active: #c44418;
+
+	/* Companion deck */
+	--rv-deck-bg: #ece3d5;
+	--rv-row-bg: #f6f0e6;
+	--rv-row-hover: #fbf8f2;
+	--rv-row-active-bg: #fff8ee;
+	--rv-row-active-border: #c44418;
+	--rv-warn-bg: rgba(176, 102, 16, 0.14);
+	--rv-warn-ink: #703e04;
+	--rv-warn-border: rgba(176, 102, 16, 0.34);
+
+	/* Elevation & tactile bevel shadows */
+	--rv-shadow-chassis:
+		0 24px 48px -14px rgba(34, 27, 18, 0.24), 0 6px 16px -4px rgba(34, 27, 18, 0.12),
+		inset 0 1px 0 var(--rv-chassis-highlight);
+	--rv-shadow-well: inset 0 2px 5px rgba(28, 22, 14, 0.16), inset 0 0 0 1px rgba(28, 22, 14, 0.08);
+	--rv-shadow-button: 0 2px 4px rgba(28, 22, 14, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+	--rv-shadow-knob: 0 14px 24px -6px rgba(24, 19, 12, 0.36), 0 4px 10px rgba(24, 19, 12, 0.22);
+
+	--rv-radius-chassis: 24px;
+	--rv-radius-display: 14px;
+	--rv-radius-control: 10px;
+	--rv-radius-pill: 999px;
+}

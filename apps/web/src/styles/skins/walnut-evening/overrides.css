@@ -1,0 +1,68 @@
+:root[data-skin='walnut-evening'] {
+	--rv-color-scheme: dark;
+
+	--rv-backdrop: #14110f;
+	--rv-backdrop-gradient: radial-gradient(ellipse at 50% 0%, #241d17 0%, #110e0c 100%);
+
+	--rv-chassis-bg: #231c17;
+	--rv-chassis-surface: #2d241e;
+	--rv-chassis-well: #191410;
+	--rv-chassis-highlight: rgba(255, 226, 188, 0.08);
+
+	--rv-ink: #f3e9da;
+	--rv-ink-muted: #c2b39f;
+	--rv-ink-subtle: #a49582;
+
+	--rv-border: #3d3128;
+	--rv-border-strong: #564639;
+	--rv-grille-dot: #4b3d32;
+
+	/* High contrast warm amber/terracotta in evening walnut */
+	--rv-accent: #c94e22;
+	--rv-accent-hover: #b4421a;
+	--rv-accent-ink: #ffffff;
+	--rv-accent-soft: rgba(226, 97, 46, 0.22);
+	--rv-needle: #f07647;
+	--rv-focus-ring: #f5b963;
+
+	--rv-display-bg: #0f0d0b;
+	--rv-display-bevel: #060504;
+	--rv-display-ink: #f8cf84;
+	--rv-display-muted: #cbbba3;
+	--rv-display-pill-bg: rgba(255, 229, 178, 0.09);
+	--rv-display-pill-border: rgba(255, 229, 178, 0.18);
+	--rv-display-scale-tick: rgba(248, 207, 132, 0.34);
+	--rv-display-error-bg: rgba(220, 74, 58, 0.22);
+	--rv-display-error-border: rgba(255, 138, 120, 0.45);
+	--rv-display-error-ink: #ffd7d0;
+
+	--rv-led-idle: #6a5f53;
+	--rv-led-loading: #f5be58;
+	--rv-led-playing: #f07647;
+	--rv-led-error: #ff7c6e;
+
+	--rv-knob-well: #16110e;
+	--rv-knob-outer: #261f19;
+	--rv-knob-knurl: #0d0a08;
+	--rv-knob-cap-top: #3e332a;
+	--rv-knob-cap-bottom: #261e19;
+	--rv-knob-cap-border: #5a4a3c;
+	--rv-knob-tick: #968775;
+	--rv-knob-tick-active: #f07647;
+
+	--rv-deck-bg: #1c1612;
+	--rv-row-bg: #261f1a;
+	--rv-row-hover: #302721;
+	--rv-row-active-bg: #352922;
+	--rv-row-active-border: #e56a3b;
+	--rv-warn-bg: rgba(245, 178, 66, 0.14);
+	--rv-warn-ink: #f6ca7c;
+	--rv-warn-border: rgba(245, 178, 66, 0.32);
+
+	--rv-shadow-chassis:
+		0 28px 54px -14px rgba(0, 0, 0, 0.65), 0 6px 18px -4px rgba(0, 0, 0, 0.45),
+		inset 0 1px 0 var(--rv-chassis-highlight);
+	--rv-shadow-well: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+	--rv-shadow-button: 0 2px 5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 229, 194, 0.08);
+	--rv-shadow-knob: 0 16px 28px -6px rgba(0, 0, 0, 0.68), 0 4px 10px rgba(0, 0, 0, 0.48);
+}

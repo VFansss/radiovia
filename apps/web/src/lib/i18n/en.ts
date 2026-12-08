@@ -42,8 +42,16 @@ export const MESSAGES = {
 		relax: {
 			label: 'Relax',
 			subtitle: 'Native ambient soundscapes — Phase 2'
+		},
+		friends: {
+			label: 'Friends',
+			subtitle: 'Shared tuning rooms — Future'
+		},
+		server: {
+			label: 'Server',
+			subtitle: 'Self-hosted music libraries — Future'
 		}
-	} satisfies Partial<Record<BandId, { readonly label: string; readonly subtitle: string }>>,
+	} satisfies Record<BandId, { readonly label: string; readonly subtitle: string }>,
 	bandPreview: {
 		travelBody:
 			'Wander across countries and local community broadcasts without leaving the dial. Arriving in Phase 2.',
@@ -78,7 +86,7 @@ export const MESSAGES = {
 			dial: 'Dial',
 			recent: 'Recent',
 			search: 'Search',
-			custom: '+ URL'
+			custom: 'URL'
 		},
 		dialEmpty: 'Loading initial stations for your dial…',
 		recentEmpty: 'Stations you listen to will appear here automatically.',
