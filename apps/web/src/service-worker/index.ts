@@ -4,7 +4,7 @@
 
 import { version } from '$app/env';
 import { assets, immutable, prerendered } from '$app/manifest';
-import { resolve } from '$app/paths';
+import { asset, resolve } from '$app/paths';
 import { self } from '$app/service-worker';
 
 // Namespace cache keys by registration scope so subpath deployments (e.g. /radiovia/ vs /radiovia/dev/)
@@ -12,12 +12,18 @@ import { self } from '$app/service-worker';
 const scopePrefix = `radiovia-shell:${self.registration.scope}:`;
 const CACHE_NAME = `${scopePrefix}${version}`;
 
-const SHELL_URLS = [
-	...immutable.map((entry) => resolve(entry)),
-	...assets.map((entry) => resolve(entry)),
-	...prerendered.map((entry) => resolve(entry))
-];
-const SHELL_SET = new Set(SHELL_URLS);
+const SHELL_URLS: string[] = Array.from(
+	new Set([
+		...immutable.map(
+			(entry) => new URL(entry.path.replace(/^\/+/, ''), self.registration.scope).pathname
+		),
+		...assets
+			.filter((entry) => !entry.path.split('/').some((part) => part.startsWith('.')))
+			.map((entry) => asset(entry.path)),
+		...prerendered.map((entry) => resolve(entry.path))
+	])
+);
+const SHELL_SET = new Set<string>(SHELL_URLS);
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(
