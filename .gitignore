@@ -1,2 +1,16 @@
 # Local reference repositories
 /.references/
+
+# Dependencies & build outputs
+node_modules/
+.svelte-kit/
+build/
+dist/
+*.tsbuildinfo
+
+# Environment & local OS artifacts
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

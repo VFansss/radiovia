@@ -1,0 +1,7 @@
+.references/
+node_modules/
+.svelte-kit/
+build/
+dist/
+bun.lock
+*.md
