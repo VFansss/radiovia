@@ -26,21 +26,21 @@ Lay down a clean, testable architecture before building UI features.
 ## Phase 1 — MVP: *Listen via radio* (PWA)
 Deliver the core domestic-object experience: open, turn the dial, listen immediately.
 
-- [ ] **Tactile UI & Pure CSS Craft**
-  - [ ] Responsive rotary knob (*manopola*) component in Svelte 5 + pure CSS (smooth touch, pointer, and wheel interaction).
-  - [ ] Separate physical-feeling band selector so tuning and mode switching never conflict.
-  - [ ] Minimal, warm, asset-free CSS styling (layered shadows, crisp typography, low RAM footprint).
-- [ ] **Haptics & Tactile Audio Feedback**
-  - [ ] Subtle synthesized Web Audio mechanical click on dial detents (with mute toggle).
-  - [ ] `navigator.vibrate()` fallback on supported mobile browsers.
-- [ ] **Listen via radio Band**
-  - [ ] Instant station search, quick tuning, and stream playback via HTML5 `<audio>`.
-  - [ ] Media Session API integration (lock-screen controls, metadata, artwork).
-  - [ ] Local favorites and recent stations persisted in IndexedDB.
-  - [ ] Graceful handling of dead/broken streams and HTTPS mixed-content fallbacks.
-- [ ] **PWA Polish**
-  - [ ] Web App Manifest, icons, and installable offline app shell.
-  - [ ] Subpath-safe Service Worker registration.
+- [x] **Tactile UI & Pure CSS Craft**
+  - [x] Responsive rotary knob (*manopola*) component in Svelte 5 + pure CSS (smooth touch, pointer, and wheel interaction).
+  - [x] Separate physical-feeling band selector so tuning and mode switching never conflict.
+  - [x] Minimal, warm, asset-free CSS styling (layered shadows, crisp typography, low RAM footprint).
+- [x] **Haptics & Tactile Audio Feedback**
+  - [x] Subtle synthesized Web Audio mechanical click on dial detents (with mute toggle).
+  - [x] `navigator.vibrate()` fallback on supported mobile browsers.
+- [x] **Listen via radio Band**
+  - [x] Instant station search, quick tuning, and stream playback via HTML5 `<audio>`.
+  - [x] Media Session API integration (lock-screen controls, metadata, artwork).
+  - [x] Local favorites and recent stations persisted in IndexedDB.
+  - [x] Graceful handling of dead/broken streams and HTTPS mixed-content fallbacks.
+- [x] **PWA Polish**
+  - [x] Web App Manifest, icons, and installable offline app shell.
+  - [x] Subpath-safe Service Worker registration.
 
 ---
 
