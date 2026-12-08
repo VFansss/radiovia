@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'bun:test';
-import { consumeDialDelta, indexToDialFraction, stepDialIndex } from './dial';
+import {
+	DEFAULT_DIAL_GROUPS,
+	consumeDialDelta,
+	cycleDialGroup,
+	indexToDialFraction,
+	stepDialIndex
+} from './dial';
 
 describe('rotary dial math', () => {
 	test('stepDialIndex wraps cleanly in both directions', () => {
@@ -31,5 +37,15 @@ describe('rotary dial math', () => {
 		expect(indexToDialFraction(0, 5)).toBe(0);
 		expect(indexToDialFraction(2, 5)).toBe(0.5);
 		expect(indexToDialFraction(4, 5)).toBe(1);
+	});
+
+	test('cycleDialGroup wraps across dial groups and handles unknown/single entries', () => {
+		expect(DEFAULT_DIAL_GROUPS).toEqual(['featured', 'favorites', 'recent']);
+		expect(cycleDialGroup('featured')).toBe('favorites');
+		expect(cycleDialGroup('favorites')).toBe('recent');
+		expect(cycleDialGroup('recent')).toBe('featured');
+		expect(cycleDialGroup('recent', ['featured'])).toBe('featured');
+		expect(cycleDialGroup('favorites', ['favorites'])).toBe('favorites');
+		expect(cycleDialGroup('featured', [])).toBe('featured');
 	});
 });

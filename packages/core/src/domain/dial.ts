@@ -1,3 +1,23 @@
+import type { DialGroupId } from '../models/favorite';
+
+/** Default station groups cycled when pressing the push-encoder rotary knob. */
+export const DEFAULT_DIAL_GROUPS: readonly DialGroupId[] = ['featured', 'favorites', 'recent'];
+
+/** Cycles forward through available station groups, wrapping to the first entry. */
+export function cycleDialGroup(
+	current: DialGroupId,
+	groups: readonly DialGroupId[] = DEFAULT_DIAL_GROUPS
+): DialGroupId {
+	if (groups.length === 0) {
+		return current;
+	}
+	const idx = groups.indexOf(current);
+	if (idx < 0) {
+		return groups[0]!;
+	}
+	return groups[(idx + 1) % groups.length]!;
+}
+
 /** Result of applying a rotational angle delta across physical dial detents. */
 export interface DialDetentResult {
 	readonly steps: number;
