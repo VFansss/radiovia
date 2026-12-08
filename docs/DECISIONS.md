@@ -32,6 +32,13 @@ Lightweight record of settled architectural and technical decisions—plus known
   - Namespace IndexedDB database names by environment/base path (e.g., `radiovia` vs `radiovia-dev`) so future multi-environment deploys on the same GitHub Pages origin (`*.github.io`) never corrupt each other's local storage.
   - Scope Service Worker registration cleanly to the active base path.
 
-## ADR-07: Styling — Pure CSS Craft with Optional Layout-Only Tailwind
-- **Decision:** Use scoped Svelte CSS and CSS Custom Properties for all visual and tactile styling. If Tailwind is included, restrict its use strictly to layout/spacing utilities—never Tailwind's visual look or component styling.
-- **Why:** Keeps client bundles tiny, preserves the bespoke domestic-object aesthetic, and prevents visual bloat.
+## ADR-07: Styling — Skin-Oriented Pure CSS (External Skin Stylesheets)
+- **Decision:** Keep `.svelte` components visual-style-free (markup, behavior, accessibility, and strictly functional CSS such as `touch-action: none`, `user-select: none`, or dynamic CSS variable bindings for rotation). Place all visual and tactile styling in external skin stylesheets (e.g., `src/styles/skins/default/` split by component and imported from an entry stylesheet) targeting stable semantic `.rv-*` classes, `data-*` state attributes, and `--rv-*` CSS Custom Properties. If Tailwind is ever included, restrict it strictly to structural layout/spacing utilities—never visual styling.
+- **Why:** Avoids Svelte scoped-selector hash lock-in, allows both lightweight palette themes (overriding `--rv-*` tokens) and radical geometry/material reskins without touching component code, keeps client bundles tiny, and preserves the bespoke domestic-object aesthetic.
+
+## ADR-08: English-First UI, Paraglide-Ready i18n
+- **Decision:** Ship the MVP UI in English only, deferring `@inlang/paraglide-js` (multi-language support) until after the core experience stabilizes.
+- **Why:** Keeps MVP setup minimal while avoiding future rewrite friction.
+- **Forward-Compatibility Rules:**
+  - `@radiovia/core` must never emit hardcoded UI copy; expose typed status/error codes (e.g., `MIXED_CONTENT_BLOCKED`, `STREAM_UNREACHABLE`) and let the UI format messages.
+  - Keep user-facing strings in `apps/web` centralized in a lightweight typed dictionary (e.g., `src/lib/i18n/en.ts`) so migrating to Paraglide (`messages/en.json`, `messages/it.json`, …) later is a mechanical 1:1 swap.

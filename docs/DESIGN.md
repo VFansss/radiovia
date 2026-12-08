@@ -23,8 +23,9 @@ Keep controls physical, predictable, and mutually exclusive:
   2. `navigator.vibrate()` fallback on supported mobile browsers.
   3. Subtle, synthesized Web Audio mechanical click on detents everywhere (with a mute toggle).
 
-## 4. Styling Philosophy (Pure CSS First)
-- **Pure CSS craft is preferred:** Since the interface intentionally has very few elements, build the tactile hardware feel (bevels, layered shadows, dial markings, indicator lights, crisp typography) with pure HTML, scoped Svelte `<style>`, and CSS Custom Properties—zero heavy image assets.
+## 4. Styling Philosophy (Skin-Oriented Pure CSS)
+- **Pure CSS craft & external skins:** Since the interface intentionally has very few elements, build the tactile hardware feel (bevels, layered shadows, dial markings, indicator lights, crisp typography) with pure HTML and external skin stylesheets (`src/styles/skins/<skin>/`, modular per component) using `--rv-*` CSS Custom Properties, semantic `.rv-*` classes, and `data-*` state attributes—zero heavy image assets.
+- **Component boundary:** Svelte components own structure, accessibility, interaction behavior, and only strictly *functional* CSS (e.g., `touch-action: none`, `user-select: none`, dynamic rotation transforms). Never put visual/aesthetic styling inside component `<style>` blocks so Radiovia can be cleanly reskinned without modifying components.
 - **Tailwind boundary:** Tailwind utilities may optionally be used *strictly* for structural ergonomics (spacing, grid, flex, alignment), **never** for visual styling, default color palettes, or generic component aesthetics. Radiovia must never look like a standard SaaS dashboard or Tailwind template.
 
 ## 5. Living Backgrounds & Battery Respect
