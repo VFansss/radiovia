@@ -52,6 +52,8 @@ radiovia/
 - **Clean code & DRY:** Don't repeat code; keep everything tidy, well-spaced, and human-readable. Avoid code slop, prioritize reusability and clarity, and use a sensible folder structure.
 - **`docs/BUILDING.md`:** Document how to compile each workspace, run the local dev environment, and execute common dev tasks. Keep it updated whenever build steps, scripts, or env requirements change.
 - **`docs/ROADMAP.md`:** Check this file for planned features and project priorities before proposing or implementing new scope; update status only when features are completed.
+- **`docs/DESIGN.md`:** Follow this for brand identity, tactile control grammar, CSS styling boundaries, living background limits, and non-goals before building any UI.
+- **`docs/DECISIONS.md`:** Consult settled architecture decisions and known traps (PWA subpath isolation, mixed-content streams, static SPA rules) before proposing architectural changes.
 
 ## 5. Reference Repositories (`.references/`)
 The local `.references/` directory contains curated external and personal repositories (e.g. personal CI/CD pipelines, UI experiments, POCs).
