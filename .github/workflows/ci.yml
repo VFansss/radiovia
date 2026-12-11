@@ -2,11 +2,15 @@ name: CI
 
 on:
   push:
-    branches: ['**']
+    branches-ignore:
+      - master
     tags-ignore: ['**']
     paths-ignore:
       - '**.md'
       - 'docs/**'
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -52,12 +56,3 @@ jobs:
           test -f apps/web/build/404.html
           test -f apps/web/build/manifest.webmanifest
           test -f apps/web/build/service-worker.js
-
-      - name: Upload static site artifact
-        if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/master'
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-site
-          path: apps/web/build
-          retention-days: 7
-          if-no-files-found: error

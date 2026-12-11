@@ -24,9 +24,9 @@ Lightweight record of settled architectural and technical decisions—plus known
   - **Connected Bun Server:** Route through a streaming proxy that pipes `Response` bytes directly—never buffer audio streams in server RAM.
   - **Native Wrappers (Capacitor / Tauri):** Allow direct playback via native networking/audio layers.
 
-## ADR-06: Initial Deployment — GitHub Pages Aligned to `dev`
-- **Decision:** Keep early deployment simple by publishing GitHub Pages directly from the `dev` branch under the repository subpath (`/radiovia/`), reading `paths.base` dynamically from environment configuration.
-- **Why:** Minimizes CI/CD friction during MVP development while keeping deployments live and testable at every iteration.
+## ADR-06: Deployment — GitHub Pages from `master`
+- **Decision:** Publish GitHub Pages directly when pushing to the `master` branch under the repository subpath (`/radiovia/`), building and verifying the static SPA directly in the Pages workflow while reading `paths.base` dynamically from `BASE_PATH`.
+- **Why:** Keeps `dev` free for work-in-progress iteration validated by CI, ensures every push/merge to `master` produces a tested clean build and deploys deterministically without fragile cross-workflow triggers, and avoids diverging build steps.
 - **PWA Safety Rules (required from day one):**
   - Never hardcode root-relative asset paths (`/icon.png`); always resolve via SvelteKit's configured base path.
   - Namespace IndexedDB database names by environment/base path (e.g., `radiovia` vs `radiovia-dev`) so future multi-environment deploys on the same GitHub Pages origin (`*.github.io`) never corrupt each other's local storage.

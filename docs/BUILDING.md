@@ -67,5 +67,5 @@ Remove-Item Env:BASE_PATH
 
 ## CI/CD Pipelines
 
-- [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): Runs `typecheck`, `lint`, `test`, and subpath `build` on every push (ignoring doc-only edits) and uploads `apps/web/build` as the `web-site` artifact on `dev` and `master`.
-- [`.github/workflows/deploy-web.yml`](../.github/workflows/deploy-web.yml): Deploys the verified `web-site` artifact from `dev` to GitHub Pages (ADR-06).
+- [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): Runs `typecheck`, `lint`, `test`, and subpath `build` on non-`master` pushes (ignoring doc-only edits) and on pull requests targeting `master`.
+- [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml): On every push to `master` (or manual dispatch), installs dependencies, runs `typecheck`, `lint`, `test`, builds `apps/web/build` with `BASE_PATH=/<repo>`, verifies PWA outputs, and deploys to GitHub Pages (ADR-06).
