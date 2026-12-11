@@ -55,12 +55,14 @@ export interface IndexedDbStorageOptions {
 	readonly dbName?: string;
 	readonly basePath?: string;
 	readonly idbFactory?: IDBFactory | null;
+	readonly now?: () => number;
 }
 
 /** IndexedDB implementation of `StorageAdapter` with automatic in-memory fallback. */
 export class IndexedDbStorageAdapter implements StorageAdapter {
 	public readonly dbName: string;
 	private readonly idbFactory: IDBFactory | null;
+	private readonly now: () => number;
 	private dbPromise: Promise<IDBDatabase | null> | null = null;
 
 	private readonly memFavorites = new Map<string, FavoriteStation>();
@@ -75,6 +77,7 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
 				: typeof globalThis.indexedDB !== 'undefined'
 					? globalThis.indexedDB
 					: null;
+		this.now = options.now ?? (() => Date.now());
 	}
 
 	public async getFavorites(): Promise<FavoriteStation[]> {
@@ -164,13 +167,17 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
 
 	public async recordRecent(station: Station): Promise<void> {
 		const plainStation = toPlain(station);
-		const now = Date.now();
 		const db = await this.openDb();
 		if (!db) {
+			const maxExisting = [...this.memRecents.values()].reduce(
+				(max, item) => Math.max(max, item.lastPlayedAt),
+				0
+			);
+			const playedAt = Math.max(this.now(), maxExisting + 1);
 			const existing = this.memRecents.get(plainStation.id);
 			this.memRecents.set(plainStation.id, {
 				station: plainStation,
-				lastPlayedAt: now,
+				lastPlayedAt: playedAt,
 				playCount: (existing?.playCount ?? 0) + 1
 			});
 			const sorted = [...this.memRecents.values()].sort((a, b) => b.lastPlayedAt - a.lastPlayedAt);
@@ -183,10 +190,12 @@ export class IndexedDbStorageAdapter implements StorageAdapter {
 		const tx = db.transaction(STORE_RECENTS, 'readwrite');
 		const store = tx.objectStore(STORE_RECENTS);
 		const all = await requestToPromise(store.getAll() as IDBRequest<RecentStation[]>);
+		const maxExisting = all.reduce((max, item) => Math.max(max, item.lastPlayedAt), 0);
+		const playedAt = Math.max(this.now(), maxExisting + 1);
 		const existing = all.find((item) => item.station.id === plainStation.id);
 		const updated: RecentStation = {
 			station: plainStation,
-			lastPlayedAt: now,
+			lastPlayedAt: playedAt,
 			playCount: (existing?.playCount ?? 0) + 1
 		};
 		store.put(updated);

@@ -79,4 +79,32 @@ describe('IndexedDbStorageAdapter', () => {
 		expect(await storage.isFavorite('mem-1')).toBe(true);
 		expect(await storage.getPreferences()).toEqual(DEFAULT_PREFERENCES);
 	});
+
+	test('keeps recent stations strictly ordered even within the same millisecond', async () => {
+		const frozenClock = () => 1_700_000_000_000;
+		const adapters = [
+			new IndexedDbStorageAdapter({
+				dbName: 'radiovia-test-monotonic',
+				idbFactory: new IDBFactory(),
+				now: frozenClock
+			}),
+			new IndexedDbStorageAdapter({
+				idbFactory: null,
+				now: frozenClock
+			})
+		];
+
+		for (const storage of adapters) {
+			await storage.recordRecent(makeStation('a'));
+			await storage.recordRecent(makeStation('b'));
+			await storage.recordRecent(makeStation('c'));
+			await storage.recordRecent(makeStation('a'));
+
+			const recents = await storage.getRecents();
+			expect(recents.map((item) => item.station.id)).toEqual(['a', 'c', 'b']);
+			expect(recents[0]?.playCount).toBe(2);
+			expect(recents[0]!.lastPlayedAt).toBeGreaterThan(recents[1]!.lastPlayedAt);
+			expect(recents[1]!.lastPlayedAt).toBeGreaterThan(recents[2]!.lastPlayedAt);
+		}
+	});
 });
